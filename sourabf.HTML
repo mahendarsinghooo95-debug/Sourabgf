@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AdEarn Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0b1220;
+    color:#fff;
+}
+.container{
+    max-width:420px;
+    margin:auto;
+    padding:15px;
+}
+.card{
+    background:#111a2e;
+    border-radius:16px;
+    padding:15px;
+    margin-bottom:15px;
+    box-shadow:0 0 20px rgba(0,255,200,0.1);
+}
+h2{
+    margin:0 0 10px;
+    color:#00ffd5;
+}
+.balance{
+    font-size:36px;
+    font-weight:bold;
+    color:#00ffd5;
+}
+button{
+    border:none;
+    border-radius:12px;
+    padding:12px;
+    width:100%;
+    font-size:16px;
+    cursor:pointer;
+}
+.watch{
+    background:orange;
+    color:#000;
+}
+.earn{
+    background:linear-gradient(90deg,#7f00ff,#e100ff);
+    color:#fff;
+    margin-top:10px;
+}
+.spin{
+    background:#00ffd5;
+    color:#000;
+}
+.withdraw{
+    background:#ff4444;
+    color:#fff;
+}
+video{
+    width:100%;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+.spin-box{
+    font-size:24px;
+    text-align:center;
+    margin:10px 0;
+}
+footer{
+    text-align:center;
+    font-size:12px;
+    opacity:0.5;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="card">
+    <h2>Your Balance</h2>
+    <div class="balance">₹ <span id="balance">0.0</span></div>
+</div>
+
+<div class="card">
+    <h2>Watch Ads & Earn</h2>
+
+
+    <button class="watch" onclick="watchAd()">WATCH AD</button>
+    <button class="earn" onclick="earnMoney()">EARN ₹0.5</button>
+</div>
+
+<div class="card">
+    <h2>Spin & Win</h2>
+    <div class="spin-box">🎯 <span id="spinResult">--</span></div>
+    <button class="spin" onclick="spin()">SPIN</button>
+</div>
+
+<div class="card">
+    <h2>Withdraw</h2>
+    <input type="number" id="withdrawAmount" placeholder="Enter amount" style="width:100%;padding:10px;border-radius:10px;border:none;margin-bottom:10px;">
+    <button class="withdraw" onclick="withdraw()">WITHDRAW</button>
+</div>
+
+<footer>
+Demo UI Only • No Real Money
+</footer>
+
+</div>
+
+<script>
+let balance = 0;
+
+function updateBalance(){
+    document.getElementById("balance").innerText = balance.toFixed(1);
+}
+
+function watchAd(){
+    document.getElementById("adVideo").play();
+}
+
+function earnMoney(){
+    balance += 0.5;
+    updateBalance();
+    alert("₹0.5 added!");
+}
+
+function spin(){
+    let rewards = [0.5,1,2,3,5];
+    let win = rewards[Math.floor(Math.random()*rewards.length)];
+    balance += win;
+    document.getElementById("spinResult").innerText = "₹" + win;
+    updateBalance();
+}
+
+function withdraw(){
+    let amt = parseFloat(document.getElementById("withdrawAmount").value);
+    if(isNaN(amt) || amt <= 0){
+        alert("Enter valid amount");
+        return;
+    }
+    if(amt > balance){
+        alert("Insufficient balance");
+        return;
+    }
+    balance -= amt;
+    updateBalance();
+    alert("Withdraw request submitted (Demo)");
+}
+</script>
+
+</body>
+</html>
+<script>
+<script>
+  atOptions = {
+    'key' : '3d056249e12d8953a329adcbbfe0286e',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/3d056249e12d8953a329adcbbfe0286e/invoke.js"></script><script>
+  atOptions = {
+    'key' : '3d056249e12d8953a329adcbbfe0286e',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/3d056249e12d8953a329adcbbfe0286e/invoke.js"></script>
